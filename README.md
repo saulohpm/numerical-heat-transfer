@@ -1,30 +1,27 @@
-# numerical-heat-transfer
-Educational solver to numerical heat transfer
+# Numerical Heat Transfer
 
-Project Structure
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 
+Description
+
+## Installation
+
+## Usage
+
+## Project structure
+
+```text
 numerical-heat-transfer/
 │
+├── LICENSE.txt
 ├── README.md
 │
-├── theory/
-│   ├── heat_equation_1d.md
-│   ├── heat_equation_2d.md
-│   └── numerical_methods.md
-│
-├── src/
-│   ├── parameters.py
-│   ├── heat_1d.py
-│   ├── heat_2d.py
-│   └── visualization.py
-│
-├── validation/
-│   ├── analytical_solution.py
-│   └── convergence_study.py
-│
-├── results/
-│   ├── temperature_1d.png
-│   ├── temperature_2d.png
-│   └── convergence.png
-│
-└── requirements.txt
+└── tests/
+    ├── __init__.py
+    └── test.py
+```
+
+## References
+
+- Herman, R. L. Numerical Solution of 1D Heat Equation. 2014. Available at: https://people.uncw.edu/hermanr/pde1/NumHeatEqn.pdf

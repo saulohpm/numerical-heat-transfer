@@ -3,27 +3,41 @@ import matplotlib.pyplot as plt
 
 # Parameters
 
-L = 1 # Bar length
-Nx = 51 # Point numbers
-alpha = 1 # Thermal diffusivity
-Fo = 0.4 # Forier Number
-t_end = 0.1
+L = 1
+T = 0.1
+k = 1
+N = 10
+M = 50
+dx = L / N
+dt = T / M
 
-delta_x = L / (Nx - 1)
-delta_t = (Fo * delta_x ** 2) / alpha
+alpha = k * dt / dx ** 2
 
-# Spatial and temporal discretization
+# Position
 
-x = np.linspace(0, L, Nx)
+x = []
 
-n = int(round(t_end / delta_t))
-t = np.arange(n + 1) * delta_t
+for i in range(N + 1):
+    x[i] = (i - 1) * dx
 
-# Initial condition
+# Initial Condition
 
-theta = np.sin(np.pi * x / L)
+u0 = []
+u1 = []
 
-# Boundary Conditions
+for i in range(N + 1):
+    u0[i] = np.sin(np.pi * x[i])
 
-theta[0] = 0
-theta[-1] = 0
+# Partial Difference Equation (Numerical Scheme)
+
+for j in range(M):
+    for i in range(2, N):
+        u1[i] = u0[i] + alpha * (u0[i + 1] - 2 * u0[i] + u0[i - 1])
+
+    u1[1] = 0
+    u1[N + 1] = 0
+    u0 = u1
+
+# Plot Solution
+
+plt.plot(x, u1)
