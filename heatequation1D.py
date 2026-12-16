@@ -2,9 +2,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Parameters
-L = 20
-tf = 10
-Nx = 50
+L = 1
+tf = 0.1
+Nx = 10
 alpha = 1
 
 Nt = int(np.ceil(alpha * tf * Nx ** 2 / (0.4 * L ** 2)))
@@ -27,9 +27,16 @@ for n in range(Nt + 1):
 T = np.zeros((Nx + 1, Nt + 1))
 
 # Initial Conditions
-T[0, 0] = 100
-T[Nx, 0] = 100
+#T[0, 0] = 100
+#T[Nx, 0] = 100
+for i in range(Nx):
+    T[i, 0] = np.sin(np.pi * x[i])
 
+# Boundary Conditions
+T[0, :] = 100
+T[Nx, :] = 100
+
+# Plot Figure 
 plt.figure(figsize=(12, 4))
 
 # Loop
@@ -39,9 +46,7 @@ for n in range(Nt):
 
         T[i, n + 1] = T[i, n] + r * (T[i + 1, n] - 2 * T[i, n] + T[i - 1, n])
     
-    # Boundary Conditions
-    T[0, n + 1] = 100
-    T[Nx, n + 1] = 100
+
 
     print(f"t: {t[n + 1]:.3f} s, average temperature: {T[:, n + 1].mean():.2f} °C")
 
