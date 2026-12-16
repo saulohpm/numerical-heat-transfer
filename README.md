@@ -9,9 +9,38 @@ I built it to practice numerical methods and to better understand how heat diffu
 
 ## Simulation
 
-The simulation illustrates heat diffusion along a bar with fixed-temperature boundaries. The temperature distribution evolves over time as heat propagates from the boundaries toward the interior.
+The simulation illustrates one-dimensional heat diffusion along a bar with fixed-temperature boundaries. The initial temperature distribution follows a sine function, with the highest temperature at the center of the bar and zero temperature at both ends.
+
+Heat gradually propagates from the warmer interior toward the colder boundaries.
 
 ![One-dimensional heat equation simulation](assets/example_HE1D.gif)
+
+### Simulation Parameters
+
+| Parameter | Value | Description |
+|---|---:|---|
+| `L` | 1 | Bar length |
+| `tf` | 0.1 | Total simulation time |
+| `Nx` | 25 | Number of spatial intervals |
+| `Nt` | 157 | Number of time steps |
+| `alpha` | 1 | Thermal diffusivity |
+| `delta_x` | 0.04 | Spatial step size |
+| `delta_t` | 0.000637 | Time step size |
+| `r` | 0.3981 | Fourier number |
+
+### Initial and Boundary Conditions
+
+**Initial temperature distribution:**
+
+$
+T(x,0)=\sin\left(\frac{\pi x}{L}\right)
+$
+
+**Boundary conditions:**
+
+$
+T(0,t)=0,\qquad T(L,t)=0
+$
 
 ## Mathematical Model
 

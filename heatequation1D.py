@@ -27,7 +27,7 @@ T = np.zeros((Nx + 1, Nt + 1))
 
 # Initial Conditions
 for i in range(Nx):
-    T[i, 0] = np.sin(np.pi * x[i])
+    T[i, 0] = np.sin((np.pi * x[i]) / L)
 
 # Boundary Conditions
 T[0, :] = 0
