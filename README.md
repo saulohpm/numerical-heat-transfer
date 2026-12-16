@@ -3,11 +3,9 @@
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-A numerical implementation of the one-dimensional heat equation using Python and the Finite Difference Method (FDM).
+A simple study project that solves the one-dimensional heat equation in Python using the explicit Finite Difference Method (FTCS).
 
-This project explores heat diffusion along a one-dimensional homogeneous bar, solving the governing partial differential equation numerically and visualizing the temperature distribution over time.
-
-The implementation is developed from the underlying mathematical formulation, focusing on spatial and temporal discretization, numerical stability, and graphical representation of the results.
+I built it to practice numerical methods and to better understand how heat diffuses along a bar. It is a basic implementation, and suggestions are welcome.
 
 ## Simulation
 
@@ -67,7 +65,7 @@ cd numerical-heat-transfer
 Install the required dependencies:
 
 ```bash
-pip install r requirements.txt
+pip install -r requirements.txt
 ```
 
 ## Usage
@@ -104,7 +102,7 @@ numerical-heat-transfer/
 ├── heatequation1D.py
 ├── LICENSE
 ├── README.md
-└── requeriments.txt
+└── requirements.txt
 ```
 
 ## References

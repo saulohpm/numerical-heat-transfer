@@ -12,7 +12,7 @@ delta_x = L / Nx
 delta_t = tf / Nt
 r = alpha * delta_t / delta_x ** 2
 
-# Spacial Discretization
+# Spatial Discretization
 x = np.zeros(Nx + 1)
 for i in range(Nx + 1):
     x[i] = i * delta_x
@@ -39,11 +39,11 @@ for n in range(Nt):
 
         T[i, n + 1] = T[i, n] + r * (T[i + 1, n] - 2 * T[i, n] + T[i - 1, n])
     
-    # Bondary Conditions
+    # Boundary Conditions
     T[0, n + 1] = 100
     T[Nx, n + 1] = 100
 
-    print("t: {:.3f} [s], Avarage temperature: {:2f} Celcius".format(n, np.average(T[:, n + 1])))
+    print(f"t: {t[n + 1]:.3f} s, average temperature: {T[:, n + 1].mean():.2f} °C")
 
     plt.clf()
 
