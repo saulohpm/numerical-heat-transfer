@@ -31,7 +31,7 @@ Where:
 The equation is discretized using an explicit Finite Difference Scheme (FTCS: Forward Time, Centered Space):
 
 $$
-T_i^{n+1} = T_i^n+ r\left(T_{i+1}^n-2T_i^n+T_{i-1}^n\right)
+T_i^{n+1} = T_i^n + r\left(T_{i+1}^n - 2T_i^n + T_{i-1}^n\right)
 $$
 
 Where:
