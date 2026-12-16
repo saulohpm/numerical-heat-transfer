@@ -1,52 +1,44 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-# This is an easter egg. I’m trying to figure out the problem XD
-# This is vibe coded XD
+# Parameters
+L = 20
+tf = 10
+Nx = 10
+Nt = 10
+alpha = 1
 
-L = 1
-T = 0.1
-k = 1
-N = 10
-M = 50
-dx = L / N
-dt = T / M
+delta_x = L / Nx
+delta_t = tf / Nt
+r = alpha * delta_t / delta_x ** 2
 
-alpha = k * dt / dx ** 2
+# Spacial Discretization
+x = np.zeros(Nx + 1)
+for i in range(Nx + 1):
+    x[i] = i * delta_x
 
-# Position
-x = np.linspace(0, L, N + 1)
+# Temporal Discretization
+t = np.zeros(Nt + 1)
+for n in range(Nt + 1):
+    t[n] = n * delta_t
+    
+# Heat Discretization
 
-# Initial condition
-u0 = np.sin(np.pi * x)
+T = np.zeros((Nx + 1, Nt + 1))
 
-# Boundary conditions
-u0[0] = 0
-u0[N] = 0
+# Initial Conditions
+T[0, 0] = 100
+T[Nx, 0] = 100
 
-# Partial Difference Equation (Numerical Scheme)
+# Loop
 
-for j in range(M):
+for n in range(Nt):
+    for i in range(1, Nx):
 
-    u1 = u0.copy()
+        T[i, n + 1] = T[i, n] + r * (T[i + 1, n] - 2 * T[i, n] + T[i - 1, n])
+    
+    # Bondary Conditions
+    T[0, n + 1] = 100
+    T[Nx, n + 1] = 100
 
-    for i in range(1, N):
-        u1[i] = u0[i] + alpha * (u0[i + 1] - 2 * u0[i] + u0[i - 1])
-
-    u1[0] = 0
-    u1[N] = 0
-    u0 = u1.copy()
-
-# Analytical solution
-u_exact = np.exp(-k * np.pi**2 * T) * np.sin(np.pi * x)
-
-# Plot solutions
-plt.plot(x, u0, 'o-', label='Numerical solution')
-plt.plot(x, u_exact, '--', label='Analytical solution')
-
-plt.xlabel('Position (x)')
-plt.ylabel('Temperature (u)')
-plt.title('1D Heat Equation')
-plt.legend()
-plt.grid()
-plt.show()
+    print("t: {:.3f} [s], Avarage temperature: {:2f} Celcius".format(n, np.average(T[:, n + 1])))
