@@ -18,9 +18,7 @@ The simulation illustrates heat diffusion along a bar with fixed-temperature bou
 The one-dimensional heat equation is given by:
 
 $$
-\frac{\partial T}{\partial t}
-=
-\alpha\frac{\partial^2 T}{\partial x^2}
+\frac{\partial T}{\partial t} = \alpha\frac{\partial^2 T}{\partial x^2}
 $$
 
 Where:
@@ -33,18 +31,13 @@ Where:
 The equation is discretized using an explicit Finite Difference Scheme (FTCS: Forward Time, Centered Space):
 
 $$
-T_i^{n+1}
-=
-T_i^n+
-r\left(
-T_{i+1}^n-2T_i^n+T_{i-1}^n
-\right)
+T_i^{n+1} = T_i^n+ r\left(T_{i+1}^n-2T_i^n+T_{i-1}^n\right)
 $$
 
 Where:
 
 $$
-r=\frac{\alpha\Delta t}{\Delta x^2}
+r = \frac{\alpha\Delta t}{\Delta x^2}
 $$
 
 For numerical stability, the explicit scheme must satisfy:
