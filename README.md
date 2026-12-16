@@ -32,15 +32,11 @@ Heat gradually propagates from the warmer interior toward the colder boundaries.
 
 **Initial temperature distribution:**
 
-$
-T(x,0)=\sin\left(\frac{\pi x}{L}\right)
-$
+$T(x,0) = \sin\left(\frac{\pi x}{L}\right)$
 
 **Boundary conditions:**
 
-$
-T(0,t)=0,\qquad T(L,t)=0
-$
+$T(0,t)= 0, \qquad T(L,t) = 0$
 
 ## Mathematical Model
 
