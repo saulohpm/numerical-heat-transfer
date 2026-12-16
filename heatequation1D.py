@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 # Parameters
 L = 1
 tf = 0.1
-Nx = 10
+Nx = 25
 alpha = 1
 
 Nt = int(np.ceil(alpha * tf * Nx ** 2 / (0.4 * L ** 2)))
@@ -23,46 +23,40 @@ for n in range(Nt + 1):
     t[n] = n * delta_t
     
 # Heat Discretization
-
 T = np.zeros((Nx + 1, Nt + 1))
 
 # Initial Conditions
-#T[0, 0] = 100
-#T[Nx, 0] = 100
 for i in range(Nx):
     T[i, 0] = np.sin(np.pi * x[i])
 
 # Boundary Conditions
-T[0, :] = 100
-T[Nx, :] = 100
+T[0, :] = 0
+T[Nx, :] = 0
 
 # Plot Figure 
 plt.figure(figsize=(12, 4))
 
 # Loop
-
 for n in range(Nt):
     for i in range(1, Nx):
 
         T[i, n + 1] = T[i, n] + r * (T[i + 1, n] - 2 * T[i, n] + T[i - 1, n])
     
-
-
     print(f"t: {t[n + 1]:.3f} s, average temperature: {T[:, n + 1].mean():.2f} °C")
 
     plt.clf()
 
     plt.imshow(
         np.tile(T[:, n + 1], (10, 1)),
-        extent=[0, L, 0, 1],
-        aspect='auto',
-        cmap='jet',
-        vmin=0,
-        vmax=100,
-        interpolation='bicubic'
+        extent = [0, L, 0, 1],
+        aspect = 'auto',
+        cmap = 'jet',
+        vmin = 0, # Min Temperature
+        vmax = 1, # Max Temperature
+        interpolation = 'bicubic'
     )
 
-    plt.colorbar(label='Temperature [°C]')
+    plt.colorbar(label = 'Temperature [°C]')
     plt.title(f'Temperature Distribution at t = {t[n + 1]:.2f} s')
     plt.savefig(f"screenshots/frame_{n + 1:05d}.png", dpi = 150)
     plt.pause(0.005)
