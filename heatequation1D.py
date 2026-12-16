@@ -58,9 +58,9 @@ for n in range(Nt):
     )
 
     plt.colorbar(label='Temperature [°C]')
-    plt.title(f'Temperature Distribution at t = {t[n+1]:.2f} s')
+    plt.title(f'Temperature Distribution at t = {t[n + 1]:.2f} s')
+    plt.savefig(f"screenshots/frame_{n + 1:05d}.png", dpi = 150)
     plt.pause(0.005)
-    plt.savefig(f"screenshots/frame_{n+1:05d}.png", dpi=150)
 
 # Plot
 plt.show()
