@@ -7,7 +7,7 @@ tf = 10
 Nx = 50
 alpha = 1
 
-Nt = int(np.ceil(alpha * tf * Nx**2 / (0.4 * L**2)))
+Nt = int(np.ceil(alpha * tf * Nx ** 2 / (0.4 * L ** 2)))
 delta_x = L / Nx
 delta_t = tf / Nt
 r = alpha * delta_t / delta_x ** 2
@@ -62,4 +62,5 @@ for n in range(Nt):
     plt.pause(0.005)
     plt.savefig(f"screenshots/frame_{n+1:05d}.png", dpi=150)
 
+# Plot
 plt.show()
