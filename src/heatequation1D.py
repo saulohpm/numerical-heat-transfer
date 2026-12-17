@@ -1,7 +1,35 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-def animate_heat_transfer(L: float, tf: float, Nx: int, alpha: float, savefig: bool = True):
+def calculate_T(L: float, tf: float, Nx: int, alpha: float):
+    """
+    Solve the one-dimensional heat equation using the FTCS method.
+
+    The function discretizes the spatial and temporal domains and
+    calculates the temperature distribution over time using the
+    explicit Forward Time Central Space (FTCS) finite difference method.
+
+    Parameters
+    ----------
+    L : float
+        Length of the domain [m].
+    tf : float
+        Final simulation time [s].
+    Nx : int
+        Number of spatial intervals.
+    alpha : float
+        Thermal diffusivity of the material [m^2/s].
+
+    Returns
+    -------
+    T : numpy.ndarray
+        Temperature distribution matrix with shape (Nx + 1, Nt + 1).
+        Rows represent spatial positions and columns represent time steps.
+    x : numpy.ndarray
+        Spatial discretization array with Nx + 1 points [m].
+    t : numpy.ndarray
+        Temporal discretization array with Nt + 1 points [s].
+    """
 
     # Calculate Parameters
     Nt = int(np.ceil(alpha * tf * Nx ** 2 / (0.4 * L ** 2)))
@@ -29,15 +57,12 @@ def animate_heat_transfer(L: float, tf: float, Nx: int, alpha: float, savefig: b
     T = np.zeros((Nx + 1, Nt + 1))
 
     # Initial Conditions
-    for i in range(Nx):
+    for i in range(Nx + 1):
         T[i, 0] = np.sin((np.pi * x[i]) / L)
 
     # Boundary Conditions
     T[0, :] = 0
     T[Nx, :] = 0
-
-    # Plot Figure
-    plt.figure(figsize=(12, 4))
 
     # Loop
     print(f"\n> Initializing Loop <")
@@ -48,6 +73,51 @@ def animate_heat_transfer(L: float, tf: float, Nx: int, alpha: float, savefig: b
         
         print(f"t: {t[n + 1]:.3f} s; Average temperature: {T[:, n + 1].mean():.2f} °C")
 
+    return T, x, t
+
+
+def plot_animate_ht(T, t, L, savefig: bool = True):
+    """
+    Generate an animation of the one-dimensional temperature distribution.
+
+    The function visualizes the temporal evolution of the temperature
+    field using a heatmap generated with Matplotlib. Optionally, each
+    animation frame can be saved as an individual PNG image.
+
+    Parameters
+    ----------
+    T : numpy.ndarray
+        Temperature distribution matrix with shape (Nx + 1, Nt + 1).
+        Rows represent spatial positions and columns represent time steps.
+    t : numpy.ndarray
+        Temporal discretization array with Nt + 1 points [s].
+    L : float
+        Length of the domain [m].
+    savefig : bool, optional
+        If True, saves each animation frame as a PNG image in the
+        'screenshots' directory. Default is True.
+
+    Returns
+    -------
+    None
+
+    Notes
+    -----
+    The temperature distribution at each time step is displayed
+    using Matplotlib's imshow() function.
+
+    The color scale is fixed between 0 and 1 to allow consistent
+    comparison between animation frames.
+
+    If savefig is True, the 'screenshots' directory must exist
+    before executing the function.
+    """
+
+    Nt = len(t) - 1
+
+    plt.figure(figsize=(12, 4))
+
+    for n in range(Nt):
         # Plot Config
         plt.clf()
 
@@ -63,7 +133,7 @@ def animate_heat_transfer(L: float, tf: float, Nx: int, alpha: float, savefig: b
 
         plt.colorbar(label = 'Temperature [°C]')
         plt.title(f'Temperature Distribution at t = {t[n + 1]:.2f} s')
-        plt.pause(0.005)
+        plt.pause(0.05)
 
         if savefig == True:
             plt.savefig(f"screenshots/frame_{n + 1:05d}.png", dpi = 150)

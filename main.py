@@ -1,4 +1,4 @@
-from src.heatequation1D import animate_heat_transfer
+from src.heatequation1D import *
 
 def main():
     
@@ -8,7 +8,10 @@ def main():
     Nx = 25
     alpha = 1
 
-    animate_heat_transfer(L, tf, Nx, alpha)
+    # Calling Functions
+    T, _, t = calculate_T(L, tf, Nx, alpha)
+
+    plot_animate_ht(T, t, L, savefig = True)
 
 
 if __name__ == "__main__":
