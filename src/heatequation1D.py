@@ -46,7 +46,7 @@ def animate_heat_transfer(L: float, tf: float, Nx: int, alpha: float, savefig: b
 
             T[i, n + 1] = T[i, n] + r * (T[i + 1, n] - 2 * T[i, n] + T[i - 1, n])
         
-        print(f"t: {t[n + 1]:.3f} s, average temperature: {T[:, n + 1].mean():.2f} °C")
+        print(f"t: {t[n + 1]:.3f} s; Average temperature: {T[:, n + 1].mean():.2f} °C")
 
         # Plot Config
         plt.clf()
@@ -64,7 +64,9 @@ def animate_heat_transfer(L: float, tf: float, Nx: int, alpha: float, savefig: b
         plt.colorbar(label = 'Temperature [°C]')
         plt.title(f'Temperature Distribution at t = {t[n + 1]:.2f} s')
         plt.pause(0.005)
-        plt.savefig(f"screenshots/frame_{n + 1:05d}.png", dpi = 150)
+
+        if savefig == True:
+            plt.savefig(f"screenshots/frame_{n + 1:05d}.png", dpi = 150)
 
     # Plot
     plt.show()

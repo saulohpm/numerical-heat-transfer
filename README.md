@@ -116,8 +116,10 @@ numerical-heat-transfer/
 ├── assets/
 │   └── example_HE1D.gif
 │
+├── assets/
+│   └── heatequation1D.py
+│
 ├── .gitignore
-├── heatequation1D.py
 ├── LICENSE
 ├── README.md
 └── requirements.txt
