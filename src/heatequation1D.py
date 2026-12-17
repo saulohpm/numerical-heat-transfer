@@ -76,7 +76,7 @@ def calculate_T(L: float, tf: float, Nx: int, alpha: float):
     return T, x, t
 
 
-def plot_animate_ht(T, t, L, savefig: bool = True):
+def plot_animate_ht(T, t, L: float, savefig: bool = True):
     """
     Generate an animation of the one-dimensional temperature distribution.
 
