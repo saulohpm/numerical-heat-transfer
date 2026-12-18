@@ -91,7 +91,7 @@ pip install -r requirements.txt
 Run the simulation:
 
 ```bash
-python heatequation1D.py
+python main.py
 ```
 
 The simulation parameters can be adjusted directly in the Python script:
