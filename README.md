@@ -9,9 +9,7 @@ I built it to practice numerical methods and to better understand how heat diffu
 
 ## Simulation
 
-The simulation illustrates one-dimensional heat diffusion along a bar with fixed-temperature boundaries. The initial temperature distribution follows a sine function, with the highest temperature at the center of the bar and zero temperature at both ends.
-
-Heat gradually propagates from the warmer interior toward the colder boundaries.
+The simulation illustrates one-dimensional heat diffusion along a bar. Heat gradually propagates from the warmer interior toward the colder boundaries.
 
 ![One-dimensional heat equation simulation](assets/example_HE1D.gif)
 
@@ -60,8 +58,6 @@ The following plot compares the numerical and analytical temperature distributio
 
 ![Numerical and analytical solution comparison](assets/comparison_HE1D.png)
 
-The comparison demonstrates how accurately the numerical method reproduces the analytical solution, providing a way to assess the numerical approximation of the heat diffusion problem.
-
 ## Mathematical Model
 
 The one-dimensional heat equation is given by:
@@ -89,22 +85,28 @@ $$
 r = \frac{\alpha\Delta t}{\Delta x^2}
 $$
 
-For numerical stability, the explicit scheme must satisfy:
+For numerical stability, we require all $r$ coefficients to be non-negative. So the explicit scheme must satisfy: 
 
 $$
-r\leq\frac{1}{2}
+r \geq 0 \quad \text{and} \quad 1-2r \geq 0
+\Rightarrow
+$$
+$$
+0 \leq r \leq \frac{1}{2}
 $$
 
 ## Installation
 
-Clone the repository:
+1) Clone the repository:
 
 ```bash
 git clone https://github.com/saulohpm/numerical-heat-transfer
+```
+```bash
 cd numerical-heat-transfer
 ```
 
-Install the required dependencies:
+2) Install the required dependencies:
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -144,7 +146,8 @@ numerical-heat-transfer/
 ├── assets/
 │   └── heatequation1D.py
 │
-├── .gitignore
+├── .gitignore![Python](https://img.shields.io/badge/Python-3.x-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 ├── LICENSE
 ├── main.py
 ├── README.md
