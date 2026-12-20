@@ -32,11 +32,35 @@ Heat gradually propagates from the warmer interior toward the colder boundaries.
 
 **Initial temperature distribution:**
 
-$T(x,0) = \sin\left(\frac{\pi x}{L}\right)$
+$$
+T(x,0) = \sin\left(\frac{\pi x}{L}\right)
+$$
 
 **Boundary conditions:**
 
-$T(0,t)= 0, \qquad T(L,t) = 0$
+$$
+T(0,t)=0, \qquad T(L,t)=0
+$$
+
+### Numerical vs. Analytical Solution
+
+To evaluate the accuracy of the numerical method, the numerical temperature distribution is compared with the analytical solution of the one-dimensional heat equation.
+
+For the initial and boundary conditions defined above, the analytical solution is:
+
+$$
+T(x,t) =
+\exp\left(-\alpha\left(\frac{\pi}{L}\right)^2t\right)
+\sin\left(\frac{\pi x}{L}\right)
+$$
+
+The analytical solution is evaluated at the final simulation time, $t=tf$, using:
+
+The following plot compares the numerical and analytical temperature distributions at the final simulation time.
+
+![Numerical and analytical solution comparison](assets/comparison_HE1D.png)
+
+The comparison demonstrates how accurately the numerical method reproduces the analytical solution, providing a way to assess the numerical approximation of the heat diffusion problem.
 
 ## Mathematical Model
 
@@ -83,7 +107,7 @@ cd numerical-heat-transfer
 Install the required dependencies:
 
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 ## Usage
@@ -91,7 +115,7 @@ pip install -r requirements.txt
 Run the simulation:
 
 ```bash
-python main.py
+python3 main.py
 ```
 
 The simulation parameters can be adjusted directly in the Python script:
@@ -114,6 +138,7 @@ Simulation snapshots can also be saved as PNG files in the `screenshots/` direct
 numerical-heat-transfer/
 │
 ├── assets/
+│   ├── comparison_HE1D.png
 │   └── example_HE1D.gif
 │
 ├── assets/
@@ -121,6 +146,7 @@ numerical-heat-transfer/
 │
 ├── .gitignore
 ├── LICENSE
+├── main.py
 ├── README.md
 └── requirements.txt
 ```
