@@ -9,9 +9,10 @@ def main():
     alpha = 1
 
     # Calling Functions
-    T, _, t = calculate_T(L, tf, Nx, alpha)
+    T, x, t = calculate_T(L, tf, Nx, alpha)
 
-    plot_animate_ht(T, t, L, savefig = True)
+    #plot_animate_ht(T, t, L, savefig = True)
+    plot_graph_ht(T, x, tf)
 
 
 if __name__ == "__main__":

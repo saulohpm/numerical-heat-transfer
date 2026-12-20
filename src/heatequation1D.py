@@ -71,7 +71,7 @@ def calculate_T(L: float, tf: float, Nx: int, alpha: float):
     return T, x, t
 
 
-def plot_animate_ht(T, t, L: float, savefig: bool = True):
+def plot_animate_ht(T, t: np.ndarray, L: float, savefig: bool = True):
     """
     Generate an animation of the one-dimensional temperature distribution.
 
@@ -139,3 +139,19 @@ def plot_animate_ht(T, t, L: float, savefig: bool = True):
     plt.show()
 
     print(f"Animation Finished")
+
+def plot_graph_ht(T, x, tf):
+
+    plt.figure(figsize=(12, 4))
+
+    plt.plot(x, T[:, -1],color='red', label='Não Investido', linestyle='--')
+
+    plt.title(f"Temperaturas em {tf} s")
+    plt.xlabel("x")
+    plt.ylabel(f"T(x, {tf})")
+    plt.grid(True, alpha=0.75)
+    plt.legend()
+
+    plt.show()
+
+    return
