@@ -140,11 +140,13 @@ def plot_animate_ht(T, t: np.ndarray, L: float, savefig: bool = True):
 
     print(f"Animation Finished")
 
-def plot_graph_ht(T, x, tf):
+def plot_graph_ht(T, x: np.ndarray, tf: float, T_analytical: np.ndarray = None):
 
     plt.figure(figsize=(12, 4))
 
-    plt.plot(x, T[:, -1],color='red', label='Não Investido', linestyle='--')
+    plt.plot(x, T[:, -1],color='red', label='Numerical Aprox.', linestyle='--')
+    if T_analytical is not None:
+        plt.plot(x, T_analytical,color='black', label='Analytical Solution.', linestyle='-')
 
     plt.title(f"Temperaturas em {tf} s")
     plt.xlabel("x")
@@ -153,5 +155,3 @@ def plot_graph_ht(T, x, tf):
     plt.legend()
 
     plt.show()
-
-    return
