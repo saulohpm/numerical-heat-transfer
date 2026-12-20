@@ -44,21 +44,16 @@ def calculate_T(L: float, tf: float, Nx: int, alpha: float):
         print(f"{parameter} = {value:.2f}")
 
     # Spatial Discretization
-    x = np.zeros(Nx + 1)
-    for i in range(Nx + 1):
-        x[i] = i * delta_x
+    x = np.linspace(0, L, Nx + 1)
 
     # Temporal Discretization
-    t = np.zeros(Nt + 1)
-    for n in range(Nt + 1):
-        t[n] = n * delta_t
+    t = np.linspace(0, tf, Nt + 1)
         
     # Heat Discretization
     T = np.zeros((Nx + 1, Nt + 1))
 
     # Initial Conditions
-    for i in range(Nx + 1):
-        T[i, 0] = np.sin((np.pi * x[i]) / L)
+    T[:, 0] = np.sin((np.pi * x) / L)
 
     # Boundary Conditions
     T[0, :] = 0
@@ -113,6 +108,8 @@ def plot_animate_ht(T, t, L: float, savefig: bool = True):
     before executing the function.
     """
 
+    print(f"\n> Ploting Animate <")
+
     Nt = len(t) - 1
 
     plt.figure(figsize=(12, 4))
@@ -140,3 +137,5 @@ def plot_animate_ht(T, t, L: float, savefig: bool = True):
 
     # Plot
     plt.show()
+
+    print(f"Animation Finished")
