@@ -143,7 +143,7 @@ numerical-heat-transfer/
 │   ├── comparison_HE1D.png
 │   └── example_HE1D.gif
 │
-├── assets/
+├── src/
 │   └── heatequation1D.py
 │
 ├── .gitignore
