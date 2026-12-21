@@ -146,8 +146,7 @@ numerical-heat-transfer/
 ├── assets/
 │   └── heatequation1D.py
 │
-├── .gitignore![Python](https://img.shields.io/badge/Python-3.x-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
+├── .gitignore
 ├── LICENSE
 ├── main.py
 ├── README.md
