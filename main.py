@@ -14,7 +14,7 @@ def main():
 
     # Analytical solution
     t0 = tf
-    T_analytical = np.exp(-alpha * (np.pi / L)** 2 * t0) * np.sin(np.pi * x / L)
+    T_analytical = np.exp(-alpha * (np.pi / L) ** 2 * t0) * np.sin(np.pi * x / L)
 
     #plot_animation(T, t, L, savefig = True)
     plot_temperature_profile(T, x, tf, T_analytical)

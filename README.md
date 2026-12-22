@@ -2,6 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
+![tests](https://github.com/saulohpm/numerical-heat-transfer/actions/workflows/tests.yml/badge.svg)
 
 A simple study project that solves the one-dimensional heat equation in Python using the explicit Finite Difference Method (FTCS).
 
