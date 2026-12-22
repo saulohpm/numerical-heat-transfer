@@ -1,0 +1,1 @@
+Captures will appear in this folder as configured by the user.
