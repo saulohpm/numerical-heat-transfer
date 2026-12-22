@@ -121,7 +121,7 @@ Run the simulation:
 python3 main.py
 ```
 
-or you can try run tests:
+To run the tests:
 
 ```bash
 python3 -m pytest
@@ -158,7 +158,7 @@ numerical-heat-transfer/
 │   └── screenshots.txt
 │
 ├── src/
-│   └── heatequation1D.
+│   └── heatequation1D.py
 │
 ├── tests/
 │   └── test_heatequation1D.py
