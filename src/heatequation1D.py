@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-def calculate_T(L: float, tf: float, Nx: int, alpha: float):
+def calculate(L: float, tf: float, Nx: int, alpha: float):
     """
     Solve the one-dimensional heat equation using the FTCS method.
 
@@ -37,9 +37,10 @@ def calculate_T(L: float, tf: float, Nx: int, alpha: float):
     delta_t = tf / Nt
     r = alpha * delta_t / delta_x ** 2
 
-    parameters = {"Nt": Nt, "delta_x": delta_x, "delta_t": delta_t, "r": r}
-
+    # Print Calculed Parameters
     print(f"> Calculed Parameters <")
+    
+    parameters = {"Nt": Nt, "delta_x": delta_x, "delta_t": delta_t, "r": r}
     for parameter, value in parameters.items():
         print(f"{parameter} = {value:.2f}")
 
@@ -71,7 +72,7 @@ def calculate_T(L: float, tf: float, Nx: int, alpha: float):
     return T, x, t
 
 
-def plot_animate_ht(T, t: np.ndarray, L: float, savefig: bool = True):
+def plot_animation(T, t: np.ndarray, L: float, savefig: bool = True):
     """
     Generate an animation of the one-dimensional temperature distribution.
 
@@ -108,7 +109,7 @@ def plot_animate_ht(T, t: np.ndarray, L: float, savefig: bool = True):
     before executing the function.
     """
 
-    print(f"\n> Ploting Animate <")
+    print(f"\n> Ploting Animation <")
 
     Nt = len(t) - 1
 
@@ -135,13 +136,30 @@ def plot_animate_ht(T, t: np.ndarray, L: float, savefig: bool = True):
         if savefig == True:
             plt.savefig(f"screenshots/frame_{n + 1:05d}.png", dpi = 150)
 
-    # Plot
+    # Plots
     plt.show()
 
     print(f"Animation Finished")
 
 
-def plot_graph_ht(T, x: np.ndarray, tf: float, T_analytical: np.ndarray = None):
+def plot_temperature_profile(T: np.ndarray, x: np.ndarray, tf: float, T_analytical: np.ndarray = None):
+    """
+    Plots the temperature distribution along the spatial domain at time tf,
+    comparing the numerical and analytical solutions, if available.
+
+    Parameters
+    ----------
+    T : np.ndarray
+        Matrix containing the numerical temperature values over time.
+    x : np.ndarray
+        Array of spatial positions.
+    tf : float
+        Final time of the analysis, in seconds.
+    T_analytical : np.ndarray, optional
+        Array containing the analytical temperature solution along x.
+    """
+
+    print(f"\n> Ploting Temperature Profile <")
 
     plt.figure(figsize=(12, 4))
 
