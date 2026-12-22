@@ -38,11 +38,11 @@ def calculate(L: float, tf: float, Nx: int, alpha: float):
     r = alpha * delta_t / delta_x ** 2
 
     # Print Calculed Parameters
-    print(f"> Calculed Parameters <")
+    print(f"> Calculated Parameters <")
     
     parameters = {"Nt": Nt, "delta_x": delta_x, "delta_t": delta_t, "r": r}
     for parameter, value in parameters.items():
-        print(f"{parameter} = {value:.2f}")
+        print(f"{parameter} = {value:.8f}")
 
     # Spatial Discretization
     x = np.linspace(0, L, Nx + 1)
@@ -109,7 +109,7 @@ def plot_animation(T, t: np.ndarray, L: float, savefig: bool = True):
     before executing the function.
     """
 
-    print(f"\n> Ploting Animation <")
+    print(f"\n> Plotting Animation <")
 
     Nt = len(t) - 1
 
@@ -163,9 +163,9 @@ def plot_temperature_profile(T: np.ndarray, x: np.ndarray, tf: float, T_analytic
 
     plt.figure(figsize=(12, 4))
 
-    plt.plot(x, T[:, -1],color='red', label='Numerical Aprox.', linestyle='--')
+    plt.plot(x, T[:, -1],color='red', label='Numerical Approx.', linestyle='--')
     if T_analytical is not None:
-        plt.plot(x, T_analytical,color='black', label='Analytical Solution.', linestyle='-')
+        plt.plot(x, T_analytical,color='black', label='Analytical Solution', linestyle='-')
 
     plt.title(f"Temperatures in {tf} s")
     plt.xlabel("x")

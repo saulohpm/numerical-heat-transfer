@@ -1,4 +1,5 @@
-from src.heatequation1D import *
+from src.heatequation1D import calculate, plot_animation, plot_temperature_profile
+import numpy as np
 
 def main():
     
