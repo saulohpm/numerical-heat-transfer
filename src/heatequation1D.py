@@ -37,7 +37,7 @@ def calculate(L: float, tf: float, Nx: int, alpha: float):
     delta_t = tf / Nt
     r = alpha * delta_t / delta_x ** 2
 
-    # Print Calculed Parameters
+    # Print Calculated Parameters
     print(f"> Calculated Parameters <")
     
     parameters = {"Nt": Nt, "delta_x": delta_x, "delta_t": delta_t, "r": r}
@@ -159,7 +159,7 @@ def plot_temperature_profile(T: np.ndarray, x: np.ndarray, tf: float, T_analytic
         Array containing the analytical temperature solution along x.
     """
 
-    print(f"\n> Ploting Temperature Profile <")
+    print(f"\n> Plotting Temperature Profile <")
 
     plt.figure(figsize=(12, 4))
 

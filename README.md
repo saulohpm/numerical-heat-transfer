@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![tests](https://github.com/saulohpm/numerical-heat-transfer/actions/workflows/tests.yml/badge.svg)
+[![Tests](https://img.shields.io/github/actions/workflow/status/saulohpm/numerical-heat-transfer/tests.yml?label=Tests)](https://github.com/saulohpm/numerical-heat-transfer/actions/workflows/tests.yml)
 
 A simple study project that solves the one-dimensional heat equation in Python using the explicit Finite Difference Method (FTCS).
 
@@ -53,7 +53,7 @@ T(x,t) =
 \sin\left(\frac{\pi x}{L}\right)
 $$
 
-The analytical solution is evaluated at the final simulation time, $t=tf$, using:
+The analytical solution is evaluated at the final simulation time, $t=tf$.
 
 The following plot compares the numerical and analytical temperature distributions at the final simulation time.
 
@@ -121,6 +121,12 @@ Run the simulation:
 python3 main.py
 ```
 
+or you can try run tests:
+
+```bash
+python3 -m pytest
+```
+
 The simulation parameters can be adjusted directly in the Python script:
 
 | Parameter | Description |
@@ -140,12 +146,22 @@ Simulation snapshots can also be saved as PNG files in the `screenshots/` direct
 ```text
 numerical-heat-transfer/
 │
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+│
 ├── assets/
 │   ├── comparison_HE1D.png
 │   └── example_HE1D.gif
 │
+├── screenshots/
+│   └── screenshots.txt
+│
 ├── src/
-│   └── heatequation1D.py
+│   └── heatequation1D.
+│
+├── tests/
+│   └── test_heatequation1D.py
 │
 ├── .gitignore
 ├── LICENSE
