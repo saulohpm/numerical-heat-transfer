@@ -148,8 +148,8 @@ So, the equation is discretized using the explicit FTCS scheme:
 $$
 \begin{aligned}
 T_{i,j}^{n+1}=T_{i,j}^{n}
-&+r_x(T_{i+1,j}^{n}-2T_{i,j}^{n}+T_{i-1,j}^{n})\\
-&+r_y(T_{i,j+1}^{n}-2T_{i,j}^{n}+T_{i,j-1}^{n})
++r_x(T_{i+1,j}^{n}-2T_{i,j}^{n}+T_{i-1,j}^{n})
++r_y(T_{i,j+1}^{n}-2T_{i,j}^{n}+T_{i,j-1}^{n})
 \end{aligned}
 $$
 
@@ -178,43 +178,6 @@ $$
 | `Nx` | Number of spatial intervals in x |
 | `Ny` | Number of spatial intervals in y |
 | `alpha` | Thermal diffusivity [m²/s] |
-
-**Calculated parameters:**
-
-The spatial steps are calculated as:
-
-$$
-\Delta x=\frac{L}{N_x},
-\qquad
-\Delta y=\frac{L}{N_y}
-$$
-
-The number of time intervals is determined using a stability factor of 0.4:
-
-$$
-N_t=
-\left\lceil
-\frac{\alpha t_f
-\left(\frac{1}{\Delta x^2}+\frac{1}{\Delta y^2}\right)}
-{0.4}
-\right\rceil
-$$
-
-The time step is:
-
-$$
-\Delta t=\frac{t_f}{N_t}
-$$
-
-The Fourier coefficients are then calculated as:
-
-$$
-r_x=\frac{\alpha\Delta t}{\Delta x^2},
-\qquad
-r_y=\frac{\alpha\Delta t}{\Delta y^2}
-$$
-
-The stability factor ensures that $r_x+r_y\leq0.4$, satisfying the FTCS stability condition.
 
 ### Example
 
@@ -315,6 +278,9 @@ numerical-heat-transfer/
 ```
 
 ## References
+
+- Novais, A., & Cunha, M. C. C. (2012). Métodos Numéricos para Equações Diferenciais Parciais. Sociedade Brasileira de Matemática Aplicada e Computacional (SBMAC), Notas em Matemática Aplicada, Vol. 4.
+https://www.sbmac.org.br/wp-content/uploads/2022/08/livro_04.pdf
 
 - Herman, R. L. (2014). *Numerical Solution of 1D Heat Equation*. University of North Carolina Wilmington.  
   https://people.uncw.edu/hermanr/pde1/NumHeatEqn.pdf

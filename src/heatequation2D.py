@@ -105,23 +105,23 @@ def plot_animation(T, t: np.ndarray, L: float, savefig: bool = True):
     for n in range(Nt):
 
         # Plot Config
-        plt.clf()
+        plt.clf()                       # Clears the current figure, removing the plot from the previous iteration.
 
         plt.imshow(
-            T[:, :, n + 1].T,
-            extent = [0, L, 0, L],
-            origin = 'lower',
-            aspect = 'equal',
+            T[:, :, n + 1].T,           # Selects the transposed matrix T to align the x and y axes.
+            extent = [0, L, 0, L],      # Sets the axis limits: x from 0 to L and y from 0 to L.
+            origin = 'lower',           # Positions the origin (0,0) at the bottom-left corner
+            aspect = 'equal',           # Maintains the same visual scale on the x and y axes.
             cmap = 'jet',
             vmin = 0,
             vmax = np.max(T),
-            interpolation = 'bicubic'
+            interpolation = 'bicubic'   # Visually smooths the image using bicubic interpolation.
         )
 
         plt.colorbar(label='Temperature [°C]')
         plt.xlabel('x')
         plt.ylabel('y')
-        plt.title(f'Distribution at t: {t[n + 1]:.3f} [s]')
+        plt.title(f'Distribution at t: {t[n + 1]:.2f} [s]')
 
         plt.pause(0.05)
 
