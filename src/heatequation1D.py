@@ -39,7 +39,6 @@ def calculate(L: float, tf: float, Nx: int, alpha: float):
 
     # Print Calculated Parameters
     print(f"> Calculated Parameters <")
-    
     parameters = {"Nt": Nt, "delta_x": delta_x, "delta_t": delta_t, "r": r}
     for parameter, value in parameters.items():
         print(f"{parameter} = {value:.8f}")

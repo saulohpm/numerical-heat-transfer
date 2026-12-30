@@ -1,4 +1,4 @@
-from src.heatequation1D import calculate, plot_animation, plot_temperature_profile
+import src.heatequation2D as twoD
 import numpy as np
 
 def main():
@@ -7,17 +7,14 @@ def main():
     L = 1
     tf = 0.1
     Nx = 25
+    Ny = 25
     alpha = 1
 
     # Calling Function
-    T, x, t = calculate(L, tf, Nx, alpha)
+    T, x, y, t = twoD.calculate(L, tf, Nx, Ny, alpha)
 
-    # Analytical solution
-    t0 = tf
-    T_analytical = np.exp(-alpha * (np.pi / L) ** 2 * t0) * np.sin(np.pi * x / L)
-
-    #plot_animation(T, t, L, savefig = True)
-    plot_temperature_profile(T, x, tf, T_analytical)
+    # Plot
+    twoD.plot_animation(T, t, L, savefig = True)
 
 
 if __name__ == "__main__":
