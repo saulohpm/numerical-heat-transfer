@@ -1,5 +1,4 @@
 import src.heatequation2D as twoD
-import numpy as np
 
 def main():
     
@@ -11,7 +10,7 @@ def main():
     alpha = 1
 
     # Calling Function
-    T, x, y, t = twoD.calculate(L, tf, Nx, Ny, alpha)
+    T, _, _, t = twoD.calculate(L, tf, Nx, Ny, alpha)
 
     # Plot
     twoD.plot_animation(T, t, L, savefig = True)

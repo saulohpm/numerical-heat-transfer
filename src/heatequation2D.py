@@ -39,9 +39,9 @@ def calculate(L: float, tf: float, Nx: int, Ny: int, alpha: float):
     """
 
     # Calculate Parameters
-    Nt = int(np.ceil(alpha * tf * Nx ** 2 / (0.4 * L ** 2)))
     delta_x = L / Nx
     delta_y = L / Ny
+    Nt = int(np.ceil(alpha * tf * (1 / delta_x ** 2 + 1 / delta_y ** 2) / 0.4))
     delta_t = tf / Nt
     rx = alpha * delta_t / delta_x ** 2
     ry = alpha * delta_t / delta_y ** 2
@@ -65,7 +65,7 @@ def calculate(L: float, tf: float, Nx: int, Ny: int, alpha: float):
     T = np.zeros((Nx + 1, Ny + 1, Nt + 1))
 
     # Initial Conditions
-    T[:, :, 0] = np.sin((np.pi * x) / L) + np.sin((np.pi * y) / L)
+    T[:, :, 0] = np.sin((np.pi * x) / L) * np.sin((np.pi * y) / L)
 
     # Boundary Conditions
     T[0, :, :]  = 0  # Left boundary (x = 0)
@@ -80,9 +80,11 @@ def calculate(L: float, tf: float, Nx: int, Ny: int, alpha: float):
         for j in range(1, Ny):
             for i in range(1, Nx):
 
-                T[i, j, n + 1] = T[i, j, n] 
+                T[i, j, n + 1] = (
+                T[i, j, n] 
                 + rx * (T[i + 1, j, n] - 2 * T[i, j, n] + T[i - 1, j, n])
                 + ry * (T[i, j + 1, n] - 2 * T[i, j, n] + T[i, j - 1, n])
+                )
         
         print(f"t: {t[n + 1]:.3f} s; Average temperature: {T[:, :, n + 1].mean():.2f} °C")
 
@@ -98,7 +100,7 @@ def plot_animation(T, t: np.ndarray, L: float, savefig: bool = True):
 
     Nt = len(t) - 1
 
-    plt.figure(figsize=(12, 4))
+    plt.figure(figsize=(8, 8))
 
     for n in range(Nt):
 
